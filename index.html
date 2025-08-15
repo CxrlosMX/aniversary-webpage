@@ -9,6 +9,58 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
+      .custom-card {
+    position: relative;
+    width: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background: #fff;
+    transition: transform 0.3s;
+  }
+
+  .custom-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .custom-card img {
+    width: 100%;
+    display: block;
+  }
+
+  .custom-card-content {
+    padding: 20px;
+    text-align: center;
+  }
+
+  .custom-card-content h2 {
+    margin: 0 0 10px;
+    color: #333;
+  }
+
+  .custom-card-content p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .custom-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff4b5c;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .custom-card.show-badge .custom-badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
     :root{
       --bg:#0d1117;           /* Fondo principal */
       --panel:#111827;        /* Tarjetas */
@@ -79,7 +131,10 @@
 
     /* Gallery */
     .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
-    .gallery img{width:100%; height:160px; object-fit:cover; border-radius:16px; border:1px solid rgba(255,255,255,.08)}
+    .gallery img{width:100%; height:360px; object-fit:cover; border-radius:16px; border:1px solid rgba(255,255,255,.08)}
+
+    .custom-gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+    .custom-gallery img{width:100%; height:360px; object-fit:cover; border-radius:16px; border:1px solid rgba(255,255,255,.08)}
 
     /* Reveal message */
     .reveal{display:flex; flex-direction:column; gap:12px}
@@ -144,9 +199,9 @@
     <section>
       <div class="grid">
         <div class="card" style="grid-column:span 6">
-          <h3>Razones por las que te amo</h3>
+          <h3>Razones por las que eres la mujer de mi vida ♥️🐈‍⬛🐈</h3>
           <ul id="reasons" style="margin:10px 0 0 18px; line-height:1.8">
-            <li>Tu sonrisa ilumina mis días</li>
+            <li>Tu sonrisa ilumina mis días y ocurrencias me hacen muy feliz 🙂</li>
             <li>Tu paciencia y apoyo en todo</li>
             <li>Cómo haces magia de lo cotidiano</li>
             <li>Porque contigo todo tiene sentido</li>
@@ -194,14 +249,70 @@
     <section>
       <div class="grid">
         <div class="card" style="grid-column:span 12">
-          <h3>Nuestras fotos favoritas</h3>
+          <h3>Nuestras caras maestre! 🐀</h3>
           <div class="gallery" id="gallery">
-            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (1).jpeg" alt="Moment 1" />
-            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (2).jpeg" alt="Moment 2" />
-            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (3).jpeg" alt="Moment 3" />
-            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (4).jpeg" alt="Moment 4" />
+            <img src="assets/face01.jpeg" alt="Moment 1" />
+            <img src="assets/face02.jpeg" alt="Moment 2" />
+            <img src="assets/face03.jpeg" alt="Moment 3" />
+            <img src="assets/face04.jpeg" alt="Moment 4" />
           </div>
                   
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <h3>Nuestras aventuras jots 🔥🙊</h3>
+          <div class="gallery" id="gallery">
+            <img src="assets/aventuras01.jpeg" alt="Moment 1" />
+            <img src="assets/aventuras02.jpeg" alt="Moment 2" />
+            <img src="assets/aventuras03.jpeg" alt="Moment 3" />
+            <img src="assets/aventuras04.jpeg" alt="Moment 4" />
+          </div>
+                  
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <h3>Su carita de patito 🦆</h3>
+          <div class="gallery" id="gallery">
+            <img src="assets/pato01.jpeg" alt="Moment 1" />
+            <img src="assets/pato02.jpeg" alt="Moment 2" />
+            <img src="assets/pato03.jpeg" alt="Moment 3" />
+            <img src="assets/pato04.jpeg" alt="Moment 4" />
+          </div>
+                  
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <h3>Eres la mujer de mi vida ♥️ Te voy amar hoy! Mañana! Siempre alv! ♥️</h3>
+          <div class="gallery" id="gallery">
+            <img src="assets/h1.jpeg" alt="Moment 1" />
+            <img src="assets/h2.jpeg" alt="Moment 2" />
+            <img src="assets/h3.jpeg" alt="Moment 3" />
+            <img src="assets/h4.jpeg" alt="Moment 4" />
+          </div>
+          <div class="gallery" id="gallery">
+            <img src="assets/f1.jpeg" alt="Moment 1" />
+            <img src="assets/f2.jpeg" alt="Moment 2" />
+            <img src="assets/f3.jpeg" alt="Moment 3" />
+            <img src="assets/f4.jpeg" alt="Moment 4" />
+          </div>      
+          <div class="gallery" id="gallery">
+            <img src="assets/e1.jpeg" alt="Moment 1" />
+            <img src="assets/e2.jpeg" alt="Moment 2" />
+            <img src="assets/e3.jpeg" alt="Moment 3" />
+            <img src="assets/e4.jpeg" alt="Moment 4" />
+          </div>   
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <h3>Nuestra primer foto ♥️ </h3>
+          <div class="custom-gallery" id="gallery">
+            <img src="assets/title.jpeg" alt="Moment 1" />
+            <img src="assets/title.jpeg" alt="Moment 2" />
+          </div>         
         </div>
       </div>
     </section>
@@ -214,7 +325,7 @@
             <h3>Mensaje secreto</h3>
             <button id="btnReveal">Desbloquear 💌</button>
             <div class="secret" id="secret">
-              <p style="font-size:18px">Te amo demasiado mi Lucesita bonita: <strong>te amo</strong> hoy, mañana y siempre. Gracias por estos dos años y por todos los que vienen. ❤️</p>
+              <p style="font-size:18px">Te amo demasiado mi Lucesita bonita: <strong>te amo</strong> hoy, mañana y siempre. Gracias por estos dos años y por todos los que vienen. ❤️LE REGALO UN JSON🤣</p>
               <pre style="white-space:pre-wrap; padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); margin-top:10px">{
   "api": "love.v2",
   "boyfriend": "Carlillos el pitudo",

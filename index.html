@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz Aniversario LEVS&LC ❤️</title>
+  <meta name="description" content="Un sitio web romántico hecho con HTML, CSS y JS para celebrar nuestro aniversario." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d1117;           /* Fondo principal */
+      --panel:#111827;        /* Tarjetas */
+      --text:#e5e7eb;         /* Texto */
+      --muted:#9ca3af;        /* Texto secundario */
+      --brand:#ff4d6d;        /* Rosa principal */
+      --brand-2:#8b5cf6;      /* Lila acento */
+      --ring:rgba(255,77,109,.35);
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text); background:radial-gradient(1200px 1200px at 10% -10%, rgba(255,77,109,.15), transparent),
+                         radial-gradient(1000px 1000px at 110% 10%, rgba(139,92,246,.12), transparent),
+                         var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+
+    /* --- Layout --- */
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+
+    header.hero{
+      position:relative; text-align:center; padding:100px 16px 70px; isolation:isolate;
+    }
+    .hero h1{font-size:clamp(32px,5vw,56px); margin:0 0 10px; letter-spacing:.5px}
+    .hero h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero p{margin:8px 0 20px; color:var(--muted)}
+    .meta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+    .chip{padding:8px 12px; border:1px solid rgba(255,255,255,.08); border-radius:999px; backdrop-filter:blur(6px);
+      background:rgba(255,255,255,.02)}
+
+    /* Floating hearts canvas behind hero */
+    #fx{
+      position:absolute; inset:0; z-index:-1; pointer-events:none; filter:drop-shadow(0 10px 10px rgba(255,77,109,.4));
+    }
+
+    /* --- Cards / Sections --- */
+    section{padding:20px 0}
+    .grid{
+      display:grid; grid-template-columns:repeat(12,1fr); gap:16px;
+    }
+    .card{
+      grid-column:span 12; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:22px; position:relative; overflow:hidden;
+    }
+    .card h3{margin:0 0 8px; font-size:20px}
+    .card p{margin:0; color:var(--muted)}
+
+    /* Stats */
+    .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+    .stat{padding:18px; border-radius:18px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02)}
+    .stat .num{font-size:clamp(28px,4vw,40px); font-weight:800; line-height:1.1}
+    .stat .lbl{color:var(--muted)}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:18px}
+    .timeline::before{content:""; position:absolute; left:7px; top:0; bottom:0; width:2px; background:linear-gradient(var(--brand),transparent)}
+    .item{position:relative; margin:18px 0; padding-left:18px}
+    .item::before{content:""; position:absolute; left:-2px; top:.45rem; width:10px; height:10px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 4px var(--ring)}
+    .item h4{margin:0 0 6px; font-size:18px}
+    .item time{font-size:12px; color:var(--muted)}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+    .gallery img{width:100%; height:160px; object-fit:cover; border-radius:16px; border:1px solid rgba(255,255,255,.08)}
+
+    /* Reveal message */
+    .reveal{display:flex; flex-direction:column; gap:12px}
+    .reveal button{
+      align-self:flex-start; padding:10px 16px; background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      border:none; color:#fff; border-radius:999px; font-weight:600; cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,.35);
+      transition:transform .15s ease;
+    }
+    .reveal button:active{transform:translateY(1px)}
+    .secret{opacity:0; max-height:0; overflow:hidden; transition:all .5s cubic-bezier(.2,.8,.2,1)}
+    .secret.show{opacity:1; max-height:400px}
+
+    /* Footer */
+    footer{padding:60px 0 80px; text-align:center; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .stats{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <canvas id="fx"></canvas>
+    <div class="wrap">
+      <h1><span class="grad">Feliz Aniversario mi Lucesita</span> ❤️</h1>
+      <p>De <strong id="nameA">Luis</strong> para <strong id="nameB">Mi Amor</strong>. Gracias por estos <strong>2 años </strong> juntos mi amor.</p>
+      <div class="meta">
+        <span class="chip">📅 Inicio: <strong id="startDateLabel">18/08/2023</strong></span>
+        <span class="chip">⏳ Juntos hace: <strong id="daysTogether">--</strong> días</span>
+        <span class="chip">🎉 Próximo aniversario: <strong id="countdown">--</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Stats cards -->
+    <section>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <div class="stats">
+            <div class="stat">
+              <div class="num" id="hoursTogether">--</div>
+              <div class="lbl">Horas juntos (aprox)</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="kissesCounter">∞</div>
+              <div class="lbl">Besos autorizados</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="hugsCounter">∞</div>
+              <div class="lbl">Abrazos disponibles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Razones y promesas -->
+    <section>
+      <div class="grid">
+        <div class="card" style="grid-column:span 6">
+          <h3>Razones por las que te amo</h3>
+          <ul id="reasons" style="margin:10px 0 0 18px; line-height:1.8">
+            <li>Tu sonrisa ilumina mis días</li>
+            <li>Tu paciencia y apoyo en todo</li>
+            <li>Cómo haces magia de lo cotidiano</li>
+            <li>Porque contigo todo tiene sentido</li>
+          </ul>
+        </div>
+        <div class="card" style="grid-column:span 6">
+          <h3>Promesas</h3>
+          <ul style="margin:10px 0 0 18px; line-height:1.8">
+            <li>Escucharte de verdad</li>
+            <li>Cuidarte con el corazón</li>
+            <li>Reírnos mucho, todos los días</li>
+            <li>Seguir eligiéndonos siempre</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Línea del tiempo -->
+    <section>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <h3>Nuestra historia</h3>
+          <div class="timeline">
+            <div class="item">
+              <h4>Nos hicimos boyfriends 💫</h4>
+              <time>Agosto 2023</time>
+              <p>Ese día empezó todo. Nunca imagine que seria la mejor decisión en mi vida. Que mi vida tomaria un rumbo diferente</p>
+            </div>
+            <div class="item">
+              <h4>Primer viaje ✈️</h4>
+              <time>2024</time>
+              <p>Fotos, risas y recuerdos para siempre.</p>
+            </div>
+            <div class="item">
+              <h4>2º Aniversario 🎂</h4>
+              <time>18 Agosto 2025</time>
+              <p>Lo celebramos con un sitio hecho con amor y código.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería (reemplaza las imágenes por las tuyas) -->
+    <section>
+      <div class="grid">
+        <div class="card" style="grid-column:span 12">
+          <h3>Nuestras fotos favoritas</h3>
+          <div class="gallery" id="gallery">
+            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (1).jpeg" alt="Moment 1" />
+            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (2).jpeg" alt="Moment 2" />
+            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (3).jpeg" alt="Moment 3" />
+            <img src="assets/WhatsApp Image 2025-08-13 at 23.27.25 (4).jpeg" alt="Moment 4" />
+          </div>
+                  
+        </div>
+      </div>
+    </section>
+    <div></div>
+    <!-- Mensaje secreto -->
+    <section>
+      <div class="grid">
+        <div class="card" style="grid-column:span 20">
+          <div class="reveal">
+            <h3>Mensaje secreto</h3>
+            <button id="btnReveal">Desbloquear 💌</button>
+            <div class="secret" id="secret">
+              <p style="font-size:18px">Te amo demasiado mi Lucesita bonita: <strong>te amo</strong> hoy, mañana y siempre. Gracias por estos dos años y por todos los que vienen. ❤️</p>
+              <pre style="white-space:pre-wrap; padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); margin-top:10px">{
+  "api": "love.v2",
+  "boyfriend": "Carlillos el pitudo",
+  "girlfriend": "Lucesilla la culoncilla",
+  "since": "2023-08-18",
+  "status": 200,
+  "message": "Siempre juntos"
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Hecho con HTML, CSS y JS — por <strong>Luis Carlos</strong> — <span id="year"></span> 💖
+  </footer>
+
+  <script>
+    // ————— CONFIGURA AQUÍ TUS DATOS —————
+    const NOMBRE_A = "Luis Carlos Rendón";   // Tu nombre
+    const NOMBRE_B = "Luz Eden";       // Su nombre
+    const FECHA_INICIO = "2023-08-18";       // yyyy-mm-dd (¡ojo al 18!)
+
+    // ————— UTILIDADES —————
+    const $ = (sel)=>document.querySelector(sel);
+    const fmt = (n)=> n.toLocaleString('es-MX');
+
+    // Nombres
+    $('#nameA').textContent = NOMBRE_A.split(' ')[0];
+    $('#nameB').textContent = NOMBRE_B;
+
+    // Fecha visible
+    (function setStart(){
+      const d = new Date(FECHA_INICIO);
+      const dd = String(d.getDate()).padStart(2,'0');
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const yy = d.getFullYear();
+      $('#startDateLabel').textContent = `${dd}/${mm}/${yy}`;
+    })();
+
+    // Días y horas juntos
+    (function counters(){
+      const start = new Date(FECHA_INICIO);
+      const now = new Date();
+      const ms = now - start;
+      const days = Math.floor(ms / (1000*60*60*24));
+      const hours = Math.floor(ms / (1000*60*60));
+      $('#daysTogether').textContent = fmt(days);
+      $('#hoursTogether').textContent = fmt(hours);
+    })();
+
+    // Countdown al próximo aniversario (día y mes de FECHA_INICIO, año actual o siguiente)
+    (function countdown(){
+      const start = new Date(FECHA_INICIO);
+      const today = new Date();
+      const target = new Date(today.getFullYear(), start.getMonth(), start.getDate(), 0,0,0);
+      if (target < today) target.setFullYear(today.getFullYear()+1);
+      function tick(){
+        const diff = target - new Date();
+        const d = Math.max(0, Math.floor(diff/(1000*60*60*24)));
+        const h = Math.max(0, Math.floor((diff/(1000*60*60))%24));
+        const m = Math.max(0, Math.floor((diff/(1000*60))%60));
+        const s = Math.max(0, Math.floor((diff/1000)%60));
+        $('#countdown').textContent = `${d}d ${h}h ${m}m ${s}s`;
+        requestAnimationFrame(()=>setTimeout(tick, 250));
+      }
+      tick();
+    })();
+
+    // Mostrar/ocultar mensaje secreto
+    $('#btnReveal').addEventListener('click', ()=>{
+      $('#secret').classList.toggle('show');
+    });
+
+    // Año en footer
+    $('#year').textContent = new Date().getFullYear();
+
+    // ————— Corazones flotantes (canvas) —————
+    const c = document.getElementById('fx');
+    const ctx = c.getContext('2d');
+    let W = c.width = innerWidth; let H = c.height = 300;
+    const DPR = Math.min(devicePixelRatio || 1, 2);
+    function resize(){
+      W = c.width = innerWidth * DPR; H = c.height = 300 * DPR; c.style.height = '300px'; c.style.width = '100%'; ctx.scale(DPR, DPR);
+    }
+    window.addEventListener('resize', resize); resize();
+
+    const HEARTS = Array.from({length: 30}).map(()=>spawn());
+    function spawn(){
+      const x = Math.random() * innerWidth;
+      const y = 300 + Math.random()*120;
+      const s = 0.6 + Math.random()*1.2; // size
+      const vy = 0.4 + Math.random()*0.9; // speed
+      const wob = Math.random()*Math.PI*2; // phase
+      return {x,y,s,vy,wob};
+    }
+    function drawHeart(x,y,s){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(s,s);
+      ctx.beginPath();
+      // Simple heart path
+      ctx.moveTo(0,0);
+      for(let t=0;t<=Math.PI*2;t+=0.1){
+        const X = 16*Math.pow(Math.sin(t),3);
+        const Y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+        if(t===0) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
+      }
+      const grd = ctx.createLinearGradient(-20,-20,20,20);
+      grd.addColorStop(0,'#ff4d6d');
+      grd.addColorStop(1,'#8b5cf6');
+      ctx.fillStyle = grd;
+      ctx.globalAlpha = 0.85;
+      ctx.fill();
+      ctx.restore();
+    }
+    function animate(){
+      ctx.clearRect(0,0,innerWidth,300);
+      HEARTS.forEach(h=>{
+        h.y -= h.vy;
+        h.x += Math.cos((Date.now()/700)+h.wob)*0.3;
+        drawHeart(h.x, h.y, h.s);
+        if(h.y < -40) Object.assign(h, spawn(), {y:320});
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+  
+  </script>
+</body>
+</html>
